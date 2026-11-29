@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Подготовка к ГЭК (ДИМ) — MS Excel (Русский сектор)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              excel: {
+                50: '#eef7f1',
+                100: '#d6ecde',
+                200: '#b0dac0',
+                500: '#217346',
+                600: '#1b603a',
+                700: '#154b2e',
+                800: '#103923'
+              }
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <!-- Верхняя панель в стиле Microsoft Excel -->
+  <header class="app-header sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+    <div class="excel-ribbon-top"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Логотип и название -->
+        <div class="flex items-center gap-3">
+          <div class="excel-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+              <rect width="36" height="36" rx="8" fill="#217346"/>
+              <path d="M9 9H27V27H9V9Z" fill="#185C37"/>
+              <path d="M18 9H27V15H18V9Z" fill="#33C481"/>
+              <path d="M18 15H27V21H18V15Z" fill="#21A366"/>
+              <path d="M18 21H27V27H18V21Z" fill="#107C41"/>
+              <rect x="7" y="10" width="14" height="16" rx="2.5" fill="#185C37" stroke="#ffffff" stroke-width="1.2"/>
+              <path d="M11 14L17 22M17 14L11 22" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+              Платформа подготовки к MS Excel
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500">
+              ГЭК / ДИМ • Информатика • 11 класс • Русский сектор
+            </p>
+          </div>
+        </div>
+
+        <!-- Статус прогресса -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="stat-pill" title="Решённые задачи в симуляторе">
+            <span class="stat-dot bg-emerald-500"></span>
+            <span>Симулятор: <strong id="header-sim-progress">0/9</strong></span>
+          </div>
+          <div class="stat-pill" title="Лучший результат теста ГЭК">
+            <span class="stat-dot bg-blue-500"></span>
+            <span>Тест ГЭК: <strong id="header-test-progress">0/20</strong></span>
+          </div>
+          <button
+            id="reset-progress-btn"
+            type="button"
+            class="btn-ghost-sm"
+            title="Сбросить сохранённый прогресс"
+          >
+            Сбросить прогресс
+          </button>
+        </div>
+      </div>
+
+      <!-- Навигационные вкладки -->
+      <nav class="nav-tabs flex items-center gap-1 overflow-x-auto pb-0" aria-label="Разделы платформы">
+        <button type="button" class="nav-tab active" data-tab="theory">
+          <span class="tab-icon">📘</span>
+          <span>Теория</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="simulator">
+          <span class="tab-icon">🧮</span>
+          <span>Интерактивный симулятор</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="tests">
+          <span class="tab-icon">📝</span>
+          <span>Тесты в формате ГЭК / ДИМ</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="cheatsheet">
+          <span class="tab-icon">⚡</span>
+          <span>Шпаргалка по функциям</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Основная рабочая область -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- РАЗДЕЛ 1: ТЕОРИЯ -->
+    <section id="tab-theory" class="tab-panel active" aria-label="Теория">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Левое меню тем -->
+        <aside class="lg:col-span-3">
+          <div class="card sticky-sidebar">
+            <div class="card-header-green">
+              <h2 class="font-semibold text-sm uppercase tracking-wide">Программа ГЭК / ДИМ</h2>
+            </div>
+            <div id="theory-toc" class="p-2 flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible">
+              <!-- Генерируется через JS -->
+            </div>
+            <div class="p-3 border-t border-slate-100 bg-emerald-50/50 text-xs text-slate-600 rounded-b-xl">
+              💡 <strong>Совет:</strong> После каждой темы проверьте формулы на практике во вкладке «Интерактивный симулятор».
+            </div>
+          </div>
+        </aside>
+
+        <!-- Контент теории -->
+        <div class="lg:col-span-9 space-y-6">
+          <div id="theory-content">
+            <!-- Генерируется через JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 2: ИНТЕРАКТИВНЫЙ СИМУЛЯТОР -->
+    <section id="tab-simulator" class="tab-panel hidden" aria-label="Интерактивный симулятор">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <!-- Левая колонка: список заданий и условие -->
+        <div class="xl:col-span-4 space-y-4">
+          <div class="card">
+            <div class="card-header-green flex items-center justify-between">
+              <h2 class="font-semibold text-sm uppercase tracking-wide">Практические задания</h2>
+              <span id="sim-completed-badge" class="badge-light">0 из 9</span>
+            </div>
+            <div id="sim-task-list" class="p-2 max-h-64 overflow-y-auto space-y-1">
+              <!-- Список задач через JS -->
+            </div>
+          </div>
+
+          <div class="card p-4 space-y-3" id="sim-task-details">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span id="sim-task-category" class="inline-block text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 mb-1"></span>
+                <h3 id="sim-task-title" class="text-base font-bold text-slate-900"></h3>
+              </div>
+              <span id="sim-task-status" class="text-xs font-semibold px-2 py-1 rounded-full bg-slate-100 text-slate-600">Не решено</span>
+            </div>
+
+            <p id="sim-task-instruction" class="text-sm text-slate-700 leading-relaxed"></p>
+
+            <div id="sim-task-hint-box" class="hidden bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-900"></div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" id="sim-check-btn" class="btn-primary">
+                ✓ Проверить решение
+              </button>
+              <button type="button" id="sim-hint-btn" class="btn-secondary">
+                💡 Подсказка
+              </button>
+              <button type="button" id="sim-reset-task-btn" class="btn-ghost">
+                ↺ Сбросить таблицу
+              </button>
+            </div>
+
+            <div id="sim-feedback" class="hidden rounded-lg p-3 text-sm leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: таблица Excel -->
+        <div class="xl:col-span-8">
+          <div class="card overflow-hidden">
+            <!-- Панель инструментов листа -->
+            <div class="bg-slate-100 border-b border-slate-200 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-600">Лист1 (A1:F10)</span>
+                <button type="button" id="sim-toggle-formulas-btn" class="btn-tool" title="Показать формулы вместо значений">
+                  𝑓𝑥 Режим формул
+                </button>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" id="sim-fill-down-btn" class="btn-tool" title="Скопировать формулу/значение из активной ячейки на ячейку ниже">
+                  ⬇ Копировать вниз
+                </button>
+                <button type="button" id="sim-fill-right-btn" class="btn-tool" title="Скопировать формулу/значение из активной ячейки в ячейку справа">
+                  ➡ Копировать вправо
+                </button>
+                <button type="button" id="sim-clear-cell-btn" class="btn-tool text-rose-700" title="Очистить активную ячейку">
+                  ✕ Очистить ячейку
+                </button>
+              </div>
+            </div>
+
+            <!-- Строка формул -->
+            <div class="formula-bar-wrap flex items-center gap-2 px-3 py-2 bg-white border-b border-slate-200">
+              <div class="name-box" id="sim-name-box" title="Адрес активной ячейки">A1</div>
+              <div class="fx-label" aria-hidden="true">fx</div>
+              <input
+                type="text"
+                id="sim-formula-input"
+                class="formula-input"
+                placeholder="Введите число, текст или формулу (например: =SUM(B2:B6))"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="button" id="sim-apply-formula-btn" class="btn-apply-fx" title="Применить (Enter)">
+                ↵ Ввод
+              </button>
+            </div>
+
+            <!-- Сетка таблицы -->
+            <div class="spreadsheet-scroll overflow-x-auto bg-white">
+              <table class="excel-grid" id="sim-grid" role="grid" aria-label="Рабочий лист Excel">
+                <!-- Генерируется через JS -->
+              </table>
+            </div>
+
+            <!-- Строка состояния -->
+            <div class="bg-emerald-800 text-white text-xs px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
+              <span id="sim-statusbar-mode">Готово • Двойной клик по ячейке или ввод в строке fx</span>
+              <span id="sim-statusbar-calc"></span>
+            </div>
+          </div>
+
+          <!-- Панель быстрого ввода функций -->
+          <div class="mt-3 card p-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold text-slate-500 mr-1">Быстрая вставка:</span>
+              <button type="button" class="fn-chip" data-insert="=SUM(">SUM</button>
+              <button type="button" class="fn-chip" data-insert="=AVERAGE(">AVERAGE</button>
+              <button type="button" class="fn-chip" data-insert="=COUNT(">COUNT</button>
+              <button type="button" class="fn-chip" data-insert="=COUNTA(">COUNTA</button>
+              <button type="button" class="fn-chip" data-insert="=COUNTIF(">COUNTIF</button>
+              <button type="button" class="fn-chip" data-insert="=IF(">IF</button>
+              <button type="button" class="fn-chip" data-insert="=MIN(">MIN</button>
+              <button type="button" class="fn-chip" data-insert="=MAX(">MAX</button>
+              <button type="button" class="fn-chip" data-insert="=POWER(">POWER</button>
+              <button type="button" class="fn-chip" data-insert="=SQRT(">SQRT</button>
+              <button type="button" class="fn-chip" data-insert="=PRODUCT(">PRODUCT</button>
+              <button type="button" class="fn-chip" data-insert="$">$</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 3: ТЕСТЫ В ФОРМАТЕ ГЭК / ДИМ -->
+    <section id="tab-tests" class="tab-panel hidden" aria-label="Тесты в формате ГЭК / ДИМ">
+      <div class="space-y-6">
+        <!-- Панель управления тестом -->
+        <div class="card p-4 sm:p-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Тренировочный экзамен в формате ГЭК (ДИМ)</h2>
+              <p class="text-sm text-slate-600 mt-0.5">
+                20 заданий на русском языке: ссылки, таблицы, функции, диаграммы и коды ошибок.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="test-topic-filter" class="select-input" aria-label="Фильтр по теме">
+                <option value="all">Все темы (20 вопросов)</option>
+                <option value="references">Ссылки и копирование</option>
+                <option value="functions">Функции и вычисления</option>
+                <option value="charts">Диаграммы и таблицы</option>
+                <option value="errors">Коды ошибок и типы данных</option>
+              </select>
+              <button type="button" id="test-submit-btn" class="btn-primary">
+                Завершить и проверить тест
+              </button>
+              <button type="button" id="test-reset-btn" class="btn-secondary">
+                Начать заново
+              </button>
+            </div>
+          </div>
+
+          <!-- Навигатор и прогресс -->
+          <div class="mt-4 pt-4 border-t border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs text-slate-600">
+              <span>Отвечено: <strong id="test-answered-count">0 из 20</strong></span>
+              <span>Прогресс заполнения</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 mb-3 overflow-hidden">
+              <div id="test-progress-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div id="test-navigator" class="flex flex-wrap gap-1.5">
+              <!-- Кнопки 1..20 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Итоговый отчёт (скрыт до завершения) -->
+        <div id="test-results-summary" class="hidden card p-5 border-2 border-emerald-500 bg-emerald-50/40">
+          <!-- Генерируется через JS -->
+        </div>
+
+        <!-- Список вопросов -->
+        <div id="test-questions-container" class="space-y-5">
+          <!-- Генерируется через JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗДЕЛ 4: ШПАРГАЛКА ПО ФУНКЦИЯМ -->
+    <section id="tab-cheatsheet" class="tab-panel hidden" aria-label="Шпаргалка по функциям">
+      <div class="space-y-6">
+        <div class="card p-4 sm:p-5">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900">Шпаргалка по функциям, ссылкам и ошибкам Excel</h2>
+              <p class="text-sm text-slate-600">Быстрый справочник перед экзаменом ГЭК / ДИМ с ловушками и примерами.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                type="search"
+                id="cheat-search-input"
+                class="text-input w-full sm:w-64"
+                placeholder="Поиск функции (напр. COUNTIF)..."
+              />
+              <select id="cheat-category-filter" class="select-input" aria-label="Категория функций">
+                <option value="all">Все категории</option>
+                <option value="math">Математические</option>
+                <option value="stat">Статистические</option>
+                <option value="logic">Логические</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Карточки функций -->
+        <div id="cheat-functions-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Генерируется через JS -->
+        </div>
+
+        <!-- Быстрая таблица ссылок и кодов ошибок -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="card overflow-hidden">
+            <div class="card-header-green">
+              <h3 class="font-semibold text-sm">Памятка по ссылкам при копировании</h3>
+            </div>
+            <div class="p-4 overflow-x-auto">
+              <table class="mini-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th>Тип ссылки</th>
+                    <th>Пример</th>
+                    <th>При копировании вправо/вниз</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Относительная</strong></td>
+                    <td><code>A1</code></td>
+                    <td>Меняется и столбец, и строка</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Абсолютная</strong></td>
+                    <td><code>$A$1</code></td>
+                    <td>Не меняется ничего</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Смешанная (столбец)</strong></td>
+                    <td><code>$A1</code></td>
+                    <td>Столбец <code>A</code> фиксирован, строка меняется</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Смешанная (строка)</strong></td>
+                    <td><code>A$1</code></td>
+                    <td>Столбец меняется, строка <code>1</code> фиксирована</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card overflow-hidden">
+            <div class="card-header-green">
+              <h3 class="font-semibold text-sm">Быстрая таблица кодов ошибок</h3>
+            </div>
+            <div class="p-4 overflow-x-auto">
+              <table class="mini-table w-full text-sm">
+                <thead>
+                  <tr>
+                    <th>Код</th>
+                    <th>Причина возникновения</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="err-badge">#DIV/0!</span></td>
+                    <td>Деление на ноль или на пустую ячейку</td>
+                  </tr>
+                  <tr>
+                    <td><span class="err-badge">#NAME?</span></td>
+                    <td>Опечатка в имени функции или текст условия без кавычек</td>
+                  </tr>
+                  <tr>
+                    <td><span class="err-badge">#VALUE!</span></td>
+                    <td>Неверный тип данных (например, число + текст)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="err-badge">#REF!</span></td>
+                    <td>Недопустимая ссылка (удалена ячейка/строка/столбец)</td>
+                  </tr>
+                  <tr>
+                    <td><span class="err-badge">###</span></td>
+                    <td>Число или дата не помещается по ширине столбца</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    Платформа подготовки к ГЭК (ДИМ) по информатике • MS Excel (Русский сектор, 11 класс)
+  </footer>
+
+  <!-- Подключение модулей приложения в правильном порядке (работает по file:// и http://) -->
+  <script defer src="formula-engine.js"></script>
+  <script defer src="data-theory.js"></script>
+  <script defer src="data-simulator.js"></script>
+  <script defer src="data-tests.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
